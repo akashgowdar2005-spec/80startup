@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanDB — HR Tech Startup | 80 Startups</title>
+  <meta
+    name="description"
+    content="HumanDB on 80 Startups — A career and recruitment platform connecting job seekers with companies and helping people discover their next career opportunity."
+  />
+  <meta property="og:title" content="HumanDB — Talent Meets Opportunity | 80 Startups" />
+  <meta
+    property="og:description"
+    content="Explore HumanDB's platform showcase, investment opportunities, mentor network, and easy direct contact hub."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/humandb.css') }}" />
+</head>
+<body>
+  <!-- Simulated 80 Startups Top Navigation (Matches screenshot reference; global nav untouched in real codebase) -->
+  <header class="site-header" aria-label="80 Startups navigation">
+    <div class="container site-header__inner">
+      <a href="#hero" class="site-brand" aria-label="80 Startups Home">
+        <span class="site-brand__mark" aria-hidden="true">80</span>
+        <span class="site-brand__text">Startups<span class="site-brand__dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary website links (prototype shell)">
+        <a href="#hero" class="site-nav__link">Home</a>
+        <a href="#hero" class="site-nav__link">Hackathons</a>
+        <a href="#hero" class="site-nav__link">Accelerator</a>
+        <a href="#hero" class="site-nav__link">Workshops</a>
+        <a href="#hero" class="site-nav__link is-active" aria-current="page">Startups</a>
+        <a href="#mentors" class="site-nav__link">Mentors</a>
+        <a href="#discover" class="site-nav__link">News</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#connect" class="btn btn--pill-red">Join a Hackathon</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Page Sub-Navigation (HumanDB Page Sections Only) -->
+  <nav class="page-subnav" id="pageSubnav" aria-label="HumanDB page sections">
+    <div class="container page-subnav__inner">
+      <a href="#hero" class="subnav-brand">
+        <span class="subnav-brand__dot" aria-hidden="true"></span>
+        <span>HumanDB</span>
+        <span class="subnav-stage">MVP</span>
+      </a>
+
+      <ul class="subnav-links" id="subnavLinks">
+        <li><a href="#hero" class="subnav-link is-active" data-section="hero">Overview</a></li>
+        <li><a href="#discover" class="subnav-link" data-section="discover">Showcase</a></li>
+        <li><a href="#investment" class="subnav-link" data-section="investment">Investors</a></li>
+        <li><a href="#mentors" class="subnav-link" data-section="mentors">Mentors</a></li>
+        <li><a href="#connect" class="subnav-link" data-section="connect">Easy Contact</a></li>
+      </ul>
+
+      <button
+        type="button"
+        class="mobile-nav-toggle"
+        id="mobileNavToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Toggle HumanDB navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#hero" class="mobile-drawer__link">Overview</a>
+      <a href="#discover" class="mobile-drawer__link">Showcase Area</a>
+      <a href="#investment" class="mobile-drawer__link">Investment Opportunities</a>
+      <a href="#mentors" class="mobile-drawer__link">Mentors</a>
+      <a href="#connect" class="mobile-drawer__link">Easy Contact Hub</a>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+    <!-- =========================================================
+         HERO & SIDEBAR OVERVIEW (Matches Screenshot Layout + Upgraded)
+    ========================================================== -->
+    <section class="overview-section" id="hero" aria-labelledby="heroTitle">
+      <div class="container overview-grid">
+        <!-- Left Main Startup Card -->
+        <div class="main-startup-card reveal-item">
+          <!-- Animated Banner Artwork Matching Reference Screenshot -->
+          <div class="humandb-banner" data-tilt-card data-tilt-max="4">
+            <canvas id="humandb-3d-canvas" class="banner__canvas" aria-hidden="true"></canvas>
+            <div class="banner__orb banner__orb--top" data-parallax="0.08" aria-hidden="true"></div>
+
+            <!-- Flowing Red Wave Backdrop -->
+            <svg class="banner__waves" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,125 C220,165 410,60 660,115 C780,142 850,110 900,85 L900,180 L0,180 Z" fill="rgba(215, 25, 32, 0.14)" />
+              <path d="M0,145 C190,95 430,175 680,105 C790,75 860,92 900,110 L900,180 L0,180 Z" fill="#D71920" fill-opacity="0.88" />
+            </svg>
+
+            <div class="banner__content">
+              <div class="banner__brand-col">
+                <div class="banner__logo-lockup">
+                  <!-- Stylized HumanDB double-person H mark -->
+                  <svg class="humandb-mark" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="20" cy="14" r="7" fill="#D71920" />
+                    <circle cx="52" cy="14" r="7" fill="#D71920" />
+                    <path d="M13 28C13 24.6863 15.6863 22 19 22H21C24.3137 22 27 24.6863 27 28V56C27 59.3137 24.3137 62 21 62H19C15.6863 62 13 59.3137 13 56V28Z" fill="url(#hdbGrad)" />
+                    <path d="M45 28C45 24.6863 47.6863 22 51 22H53C56.3137 22 59 24.6863 59 28V56C59 59.3137 56.3137 62 53 62H51C47.6863 62 45 59.3137 45 56V28Z" fill="url(#hdbGrad)" />
+                    <rect x="23" y="37" width="26" height="10" rx="5" fill="#D71920" />
+                    <defs>
+                      <linearGradient id="hdbGrad" x1="13" y1="22" x2="59" y2="62" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#E51C24" />
+                        <stop offset="1" stop-color="#A80E14" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <div>
+                    <div class="banner__wordmark">
+                      <span class="word-human">Human</span><span class="word-db">DB</span>
+                    </div>
+                    <div class="banner__slogan">TALENT MEETS OPPORTUNITY</div>
+                  </div>
+                </div>
+
+                <div class="banner__pill-row">
+                  <span class="badge badge--soft-red">HR Tech</span>
+                  <span class="badge badge--white-chip">MVP Stage</span>
+                </div>
+              </div>
+
+              <!-- Level 3: Floating 3D Profile Card Mockup (Matching Screenshot Right Half of Banner) -->
+              <div class="banner__visual-col" aria-hidden="true">
+                <div class="floating-node floating-node--group">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                  </svg>
+                </div>
+
+                <div class="floating-node floating-node--briefcase">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                  </svg>
+                </div>
+
+                <div class="banner-profile-stack">
+                  <div class="banner-profile-card banner-profile-card--back"></div>
+                  <div class="banner-profile-card banner-profile-card--front">
+                    <div class="profile-avatar-circle">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+                      </svg>
+                    </div>
+                    <div class="profile-skeleton-lines">
+                      <div class="skeleton-line-row"><span>💼</span><div class="bar bar--lg"></div></div>
+                      <div class="skeleton-line-row"><span>🎓</span><div class="bar bar--md"></div></div>
+                      <div class="skeleton-line-row"><span>📍</span><div class="bar bar--sm"></div></div>
+                    </div>
+                    <div class="profile-card-cta"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Startup Heading & Intro Inside Left Card -->
+          <div class="main-startup-card__body">
+            <div class="startup-title-row">
+              <h1 id="heroTitle" class="startup-title">HumanDB</h1>
+              <span class="badge badge--soft-red">HR Tech</span>
+              <span class="stage-text">MVP</span>
+            </div>
+
+            <p class="startup-lead">
+              A career and recruitment platform connecting job seekers with companies and helping people discover their next career opportunity.
+            </p>
+
+            <div class="hero-quick-actions">
+              <a href="#discover" class="btn btn--primary">
+                <span>Explore Showcase</span>
+                <svg class="btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                </svg>
+              </a>
+              <a href="#investment" class="btn btn--secondary">Investment Section</a>
+              <a href="#mentors" class="btn btn--outline-dark">Mentors</a>
+              <a href="#connect" class="btn btn--outline-dark">Quick Contact</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar (Matches Reference Screenshot Cards) -->
+        <aside class="overview-sidebar" aria-label="Startup quick actions and details">
+          <!-- Card 1: Invest in this startup -->
+          <div class="sidebar-card reveal-item" data-delay="80">
+            <h2 class="sidebar-card__title">Invest in this startup</h2>
+            <p class="sidebar-card__desc">
+              Interested in investing? Submit an enquiry to connect with the HumanDB team.
+            </p>
+            <button type="button" class="btn btn--pill-red btn--block" id="sidebarInvestBtn">
+              <span aria-hidden="true">🤝</span>
+              <span>Submit investment enquiry</span>
+            </button>
+            <p class="sidebar-disclaimer">
+              This is an enquiry only — it is not a completed investment or a promise of funding.
+            </p>
+          </div>
+
+          <!-- Card 2: Details -->
+          <div class="sidebar-card reveal-item" data-delay="140">
+            <h2 class="sidebar-card__title">Details</h2>
+            <dl class="details-list">
+              <div class="details-row">
+                <dt>Sector</dt>
+                <dd><span class="badge badge--soft-red">HR Tech</span></dd>
+              </div>
+              <div class="details-row">
+                <dt>Stage</dt>
+                <dd><strong>MVP</strong></dd>
+              </div>
+              <div class="details-row">
+                <dt>Founder</dt>
+                <dd><strong>admin</strong></dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Card 3: Instant Contact Shortcut -->
+          <div class="sidebar-card sidebar-card--accent reveal-item" data-delay="200">
+            <h2 class="sidebar-card__title">Need to reach someone?</h2>
+            <p class="sidebar-card__desc">
+              Connect directly with founders, investors desk, mentors, or partnership contacts in one click.
+            </p>
+            <a href="#connect" class="btn btn--secondary btn--block">Open Easy Contact Hub</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: SHOWCASE AREA ("Discover HumanDB")
+    ========================================================== -->
+    <section class="section section--white" id="discover" aria-labelledby="discoverHeading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-eyebrow">Showcase Area</span>
+          <h2 id="discoverHeading" class="section-title">Discover HumanDB</h2>
+          <p class="section-subtitle">
+            See how HumanDB bridges job seekers and hiring teams with structured profiles, smart role discovery, and effortless matching.
+          </p>
+        </header>
+
+        <!-- Problem, Solution, Value Grid -->
+        <div class="discover-grid">
+          <article class="card reveal-item" data-tilt-card data-tilt-max="4">
+            <div class="card__icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>About HumanDB</h3>
+            <p>
+              HumanDB is an MVP-stage HR Tech platform built around a simple mission: <strong>Talent Meets Opportunity</strong>.
+              We organize candidate skills, career goals, and company roles in one clean, searchable career ecosystem.
+            </p>
+          </article>
+
+          <article class="card reveal-item" data-delay="70">
+            <span class="card__pill card__pill--dark">The Challenge</span>
+            <h3>Hiring &amp; Job Search Are Disconnected</h3>
+            <ul class="styled-list">
+              <li>Job seekers send static resumes into black-hole portals with little visibility.</li>
+              <li>Companies waste hours sorting unstructured applications across spreadsheets.</li>
+              <li>Great talent misses relevant roles simply because profiles aren't matched by capability.</li>
+            </ul>
+          </article>
+
+          <article class="card reveal-item" data-delay="140">
+            <span class="card__pill card__pill--red">HumanDB Solution</span>
+            <h3>Structured Matching That Moves Fast</h3>
+            <ul class="styled-list">
+              <li>Clean candidate cards highlight real skills, education, location, and role readiness.</li>
+              <li>Hiring teams filter, shortlist, and connect with qualified candidates in seconds.</li>
+              <li>Built for startups, growing SMEs, and career-focused professionals.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Key Feature Cards -->
+        <div class="features-grid">
+          <article class="feature-card reveal-item" data-tilt-card data-tilt-max="6">
+            <div class="feature-card__icon">👤</div>
+            <h4>Structured Candidate Profiles</h4>
+            <p>Visual talent cards displaying experience, skills, education, and availability cleanly.</p>
+          </article>
+
+          <article class="feature-card reveal-item" data-delay="60" data-tilt-card data-tilt-max="6">
+            <div class="feature-card__icon">🎯</div>
+            <h4>Opportunity Discovery</h4>
+            <p>Helps job seekers discover roles aligned with their strengths and career trajectory.</p>
+          </article>
+
+          <article class="feature-card reveal-item" data-delay="120" data-tilt-card data-tilt-max="6">
+            <div class="feature-card__icon">⚡</div>
+            <h4>Company Shortlisting</h4>
+            <p>Streamlined recruitment pipeline enabling faster evaluation and candidate outreach.</p>
+          </article>
+
+          <article class="feature-card reveal-item" data-delay="180" data-tilt-card data-tilt-max="6">
+            <div class="feature-card__icon">🤝</div>
+            <h4>Direct Connections</h4>
+            <p>Removes friction between employers, recruiters, mentors, and job seekers.</p>
+          </article>
+        </div>
+
+        <!-- Interactive Visual Showcase Area -->
+        <div class="showcase-panel reveal-item">
+          <div class="showcase-panel__header">
+            <div>
+              <span class="badge badge--soft-red">Interactive MVP UI Preview</span>
+              <h3>Platform Preview &amp; Workspace Showcase</h3>
+              <p>Explore illustrative views of the HumanDB career and recruitment experience (sample placeholder UI).</p>
+            </div>
+            <div class="showcase-tabs" role="tablist" aria-label="Product preview views">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="job-seekers">
+                Talent Profiles
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="companies">
+                Company Pipeline
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vision">
+                Vision &amp; Model
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-viewport">
+            <div class="tab-pane is-active" id="tab-job-seekers" role="tabpanel">
+              <div class="mockup-grid-cards">
+                <div class="mockup-candidate">
+                  <div class="mockup-candidate__head">
+                    <span class="avatar-stub">P1</span>
+                    <div>
+                      <strong>Sample Talent Card A</strong>
+                      <small>Software &amp; Product • Placeholder</small>
+                    </div>
+                  </div>
+                  <div class="mockup-tags">
+                    <span>Full-Stack</span><span>UI Systems</span><span>Open to Roles</span>
+                  </div>
+                </div>
+                <div class="mockup-candidate">
+                  <div class="mockup-candidate__head">
+                    <span class="avatar-stub">P2</span>
+                    <div>
+                      <strong>Sample Talent Card B</strong>
+                      <small>People &amp; HR Ops • Placeholder</small>
+                    </div>
+                  </div>
+                  <div class="mockup-tags">
+                    <span>Talent Ops</span><span>Onboarding</span><span>Remote Ready</span>
+                  </div>
+                </div>
+                <div class="mockup-candidate">
+                  <div class="mockup-candidate__head">
+                    <span class="avatar-stub">P3</span>
+                    <div>
+                      <strong>Sample Talent Card C</strong>
+                      <small>Data &amp; Analytics • Placeholder</small>
+                    </div>
+                  </div>
+                  <div class="mockup-tags">
+                    <span>SQL / Python</span><span>Insights</span><span>Immediate</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-companies" role="tabpanel" hidden>
+              <div class="kanban-mockup">
+                <div class="kanban-col">
+                  <div class="kanban-col__head">Discovered <span>Sample</span></div>
+                  <div class="kanban-item">Frontend Engineer<small>Profile matched to skills</small></div>
+                  <div class="kanban-item">HR Coordinator<small>Location &amp; stage verified</small></div>
+                </div>
+                <div class="kanban-col">
+                  <div class="kanban-col__head">Shortlisted <span>Sample</span></div>
+                  <div class="kanban-item">Product Designer<small>Portfolio reviewed</small></div>
+                </div>
+                <div class="kanban-col">
+                  <div class="kanban-col__head kanban-col__head--red">Connected <span>Sample</span></div>
+                  <div class="kanban-item">Growth Specialist<small>Interview scheduled</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-vision" role="tabpanel" hidden>
+              <div class="modules-grid">
+                <div class="module-box">
+                  <span class="module-index">Target Audience</span>
+                  <h4>Job Seekers &amp; Hiring Teams</h4>
+                  <p>Professionals looking for their next role alongside startups and companies seeking vetted talent.</p>
+                </div>
+                <div class="module-box">
+                  <span class="module-index">Business Model</span>
+                  <h4>B2B SaaS + Talent Access</h4>
+                  <p>Planned workspace subscriptions for hiring organizations and streamlined recruitment tooling.</p>
+                </div>
+                <div class="module-box">
+                  <span class="module-index">Future Vision</span>
+                  <h4>Intelligent Career Graph</h4>
+                  <p>Growing into a trusted career network where capability data matches talent to opportunities effortlessly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Honest Live Metrics Empty/Loading State -->
+          <div class="telemetry-state-box">
+            <div class="telemetry-state-box__head">
+              <div>
+                <strong>Live Platform Metrics</strong>
+                <span class="telemetry-tag">Pending Backend Connection</span>
+              </div>
+              <button type="button" class="btn btn--ghost-sm" id="simulateLoadingBtn">
+                Preview Loading State
+              </button>
+            </div>
+            <div id="telemetryContent" class="telemetry-empty-state" aria-live="polite">
+              <span class="empty-state-icon" aria-hidden="true">📈</span>
+              <p>
+                Verified candidate, company, and placement counters will display here once real platform analytics are connected.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: INVESTORS SECTION ("Investment Opportunities")
+    ========================================================== -->
+    <section class="section section--light" id="investment" aria-labelledby="investmentHeading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-eyebrow">For Investors</span>
+          <h2 id="investmentHeading" class="section-title">Investment Opportunities</h2>
+          <p class="section-subtitle">
+            HumanDB is currently at the MVP stage and welcomes exploratory conversations with angel investors, seed funds, and strategic partners.
+          </p>
+        </header>
+
+        <div class="investment-layout">
+          <div class="investment-info reveal-item">
+            <div class="info-box">
+              <h3>Startup Growth Vision</h3>
+              <p>
+                With recruitment shifting toward skill-first, structured talent networks, HumanDB is validating core workflows with early hiring teams and job seekers to prepare for scalable B2B adoption.
+              </p>
+              <div class="vision-milestones">
+                <div class="milestone-item">
+                  <span class="milestone-step">01</span>
+                  <div>
+                    <strong>MVP Validation</strong>
+                    <small>Onboarding initial employers and candidate profiles</small>
+                  </div>
+                </div>
+                <div class="milestone-item">
+                  <span class="milestone-step">02</span>
+                  <div>
+                    <strong>Matching Intelligence</strong>
+                    <small>Smarter role-to-talent recommendations &amp; workflows</small>
+                  </div>
+                </div>
+                <div class="milestone-item">
+                  <span class="milestone-step">03</span>
+                  <div>
+                    <strong>Employer Scale</strong>
+                    <small>Repeatable B2B recruitment workspace growth</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="investor-showcase">
+              <div class="investor-showcase__head">
+                <h4>Investor Participation Slots</h4>
+                <span class="placeholder-note">Open Placeholders — No Claimed Funding</span>
+              </div>
+              <div class="investor-slots-grid">
+                <div class="investor-slot-card" data-tilt-card data-tilt-max="4">
+                  <div class="slot-avatar" aria-hidden="true">+</div>
+                  <div>
+                    <strong>Angel Investor Slot</strong>
+                    <p>Open for early-stage HR Tech &amp; SaaS angels.</p>
+                  </div>
+                </div>
+                <div class="investor-slot-card" data-tilt-card data-tilt-max="4">
+                  <div class="slot-avatar" aria-hidden="true">+</div>
+                  <div>
+                    <strong>Seed / Syndicate Partner</strong>
+                    <p>Open for exploratory founder pitch &amp; product demo.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card reveal-item" id="investmentFormCard" data-delay="90">
+            <div class="form-card__header">
+              <h3>Investment Interest Form</h3>
+              <p>Interested in learning more about HumanDB? Send an enquiry directly to the startup team.</p>
+            </div>
+
+            <form id="investmentForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="invName">Investor Name <span class="req">*</span></label>
+                  <input type="text" id="invName" name="investor_name" placeholder="Your full name" required />
+                  <span class="field-error" data-error-for="investor_name"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="invOrg">Organization / Company <span class="req">*</span></label>
+                  <input type="text" id="invOrg" name="organization" placeholder="Firm, angel group, or company" required />
+                  <span class="field-error" data-error-for="organization"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="invEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="invEmail" name="email" placeholder="investor@firm.com" required />
+                  <span class="field-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="invPhone">Contact Number <span class="req">*</span></label>
+                  <input type="tel" id="invPhone" name="contact_number" placeholder="+91 98765 43210" required />
+                  <span class="field-error" data-error-for="contact_number"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="invRange">Investment Range <span class="req">*</span></label>
+                  <select id="invRange" name="investment_range" required>
+                    <option value="">Select exploratory range...</option>
+                    <option value="Exploratory Discussion Only">Exploratory Discussion Only</option>
+                    <option value="Angel Ticket Discussion">Angel Ticket Discussion</option>
+                    <option value="Seed / Institutional Discussion">Seed / Institutional Discussion</option>
+                    <option value="Strategic Partnership">Strategic Partnership</option>
+                  </select>
+                  <span class="field-error" data-error-for="investment_range"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="invMessage">Message <span class="req">*</span></label>
+                  <textarea
+                    id="invMessage"
+                    name="message"
+                    rows="3"
+                    placeholder="Share your interest, questions about the HumanDB MVP, or availability for a call..."
+                    required
+                  ></textarea>
+                  <span class="field-error" data-error-for="message"></span>
+                </div>
+              </div>
+
+              <div class="legal-notice" role="note">
+                <strong>Disclaimer:</strong> This is an enquiry only — submitting this form does not guarantee funding or complete an investment.
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block" id="investmentSubmitBtn">
+                Submit Investment Enquiry
+              </button>
+              <div class="form-feedback" id="investmentFeedback" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: MENTORS SECTION ("Connect With Our Mentors")
+    ========================================================== -->
+    <section class="section section--white" id="mentors" aria-labelledby="mentorsHeading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-eyebrow">For Mentors &amp; Advisors</span>
+          <h2 id="mentorsHeading" class="section-title">Connect With Our Mentors</h2>
+          <p class="section-subtitle">
+            Reach out to mentor slots guiding HumanDB or apply to share your expertise in HR Tech, hiring operations, and product scaling.
+          </p>
+        </header>
+
+        <div class="mentors-grid">
+          <article class="mentor-card reveal-item" data-tilt-card data-tilt-max="5">
+            <div class="mentor-card__top">
+              <div class="mentor-avatar" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect width="64" height="64" rx="16" fill="#FEE2E2" />
+                  <circle cx="32" cy="24" r="10" fill="#D71920" fill-opacity="0.22" />
+                  <path d="M16 52C16 42.5 23.2 37 32 37C40.8 37 48 42.5 48 52" stroke="#D71920" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="badge badge--soft-red">Sample Placeholder</span>
+            </div>
+            <h3>Sample Mentor Profile 01</h3>
+            <p class="mentor-designation">HR Tech &amp; Talent Strategy Advisor</p>
+            <div class="mentor-meta">
+              <span><strong>Expertise:</strong> Recruitment Tech, Talent Ops</span>
+              <span><strong>Experience:</strong> Sample Placeholder</span>
+            </div>
+            <p class="mentor-bio">
+              Placeholder card showing how verified HR Tech advisors appear on the HumanDB startup page.
+            </p>
+            <button
+              type="button"
+              class="btn btn--secondary btn--block contact-mentor-btn"
+              data-mentor-name="Sample Mentor Profile 01 (HR Tech & Talent Strategy)"
+            >
+              Contact Mentor
+            </button>
+          </article>
+
+          <article class="mentor-card reveal-item" data-delay="80" data-tilt-card data-tilt-max="5">
+            <div class="mentor-card__top">
+              <div class="mentor-avatar" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect width="64" height="64" rx="16" fill="#FEE2E2" />
+                  <circle cx="32" cy="24" r="10" fill="#D71920" fill-opacity="0.22" />
+                  <path d="M16 52C16 42.5 23.2 37 32 37C40.8 37 48 42.5 48 52" stroke="#D71920" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="badge badge--soft-red">Sample Placeholder</span>
+            </div>
+            <h3>Sample Mentor Profile 02</h3>
+            <p class="mentor-designation">B2B SaaS Growth Advisor</p>
+            <div class="mentor-meta">
+              <span><strong>Expertise:</strong> Employer GTM, Partnerships</span>
+              <span><strong>Experience:</strong> Sample Placeholder</span>
+            </div>
+            <p class="mentor-bio">
+              Placeholder card reserved for verified growth and enterprise onboarding mentors.
+            </p>
+            <button
+              type="button"
+              class="btn btn--secondary btn--block contact-mentor-btn"
+              data-mentor-name="Sample Mentor Profile 02 (B2B SaaS Growth)"
+            >
+              Contact Mentor
+            </button>
+          </article>
+
+          <article class="mentor-card reveal-item" data-delay="160" data-tilt-card data-tilt-max="5">
+            <div class="mentor-card__top">
+              <div class="mentor-avatar" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect width="64" height="64" rx="16" fill="#FEE2E2" />
+                  <circle cx="32" cy="24" r="10" fill="#D71920" fill-opacity="0.22" />
+                  <path d="M16 52C16 42.5 23.2 37 32 37C40.8 37 48 42.5 48 52" stroke="#D71920" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="badge badge--soft-red">Sample Placeholder</span>
+            </div>
+            <h3>Sample Mentor Profile 03</h3>
+            <p class="mentor-designation">Product &amp; Matching Systems Advisor</p>
+            <div class="mentor-meta">
+              <span><strong>Expertise:</strong> Product UX, Career Platforms</span>
+              <span><strong>Experience:</strong> Sample Placeholder</span>
+            </div>
+            <p class="mentor-bio">
+              Placeholder card reserved for verified product engineering and UX mentors.
+            </p>
+            <button
+              type="button"
+              class="btn btn--secondary btn--block contact-mentor-btn"
+              data-mentor-name="Sample Mentor Profile 03 (Product & Matching)"
+            >
+              Contact Mentor
+            </button>
+          </article>
+        </div>
+
+        <div class="mentor-form-wrapper reveal-item" id="mentorFormAnchor">
+          <div class="mentor-form-intro">
+            <span class="badge badge--soft-red">Mentor Network</span>
+            <h3>Become a Mentor or Contact a Mentor</h3>
+            <p>
+              Experienced in HR Tech, recruitment, or startup scaling? Join as a mentor or message a mentor slot directly.
+            </p>
+            <div class="mentor-mode-switch" role="group" aria-label="Mentor form mode">
+              <button type="button" class="mode-btn is-active" data-mentor-mode="become_mentor">
+                Become a Mentor
+              </button>
+              <button type="button" class="mode-btn" data-mentor-mode="contact_mentor">
+                Contact a Mentor
+              </button>
+            </div>
+            <div class="mentor-selected-banner" id="selectedMentorBanner" hidden>
+              <span>Selected: <strong id="selectedMentorLabel"></strong></span>
+              <button type="button" id="clearSelectedMentor" class="link-btn">Clear</button>
+            </div>
+          </div>
+
+          <form id="mentorForm" class="form-card form-card--embedded" novalidate>
+            <input type="hidden" id="mentorModeInput" name="mode" value="become_mentor" />
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="mFullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="mFullName" name="full_name" placeholder="Your full name" required />
+                <span class="field-error" data-error-for="full_name"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="mEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="mEmail" name="email" placeholder="you@domain.com" required />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="mBackground">Professional Background <span class="req">*</span></label>
+                <input type="text" id="mBackground" name="background" placeholder="e.g., Head of Talent, Founder" required />
+                <span class="field-error" data-error-for="background"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="mExpertise">Area of Expertise <span class="req">*</span></label>
+                <select id="mExpertise" name="expertise" required>
+                  <option value="">Select expertise...</option>
+                  <option value="HR Tech & Recruitment">HR Tech &amp; Recruitment</option>
+                  <option value="B2B SaaS Growth">B2B SaaS Growth</option>
+                  <option value="Product & UX Strategy">Product &amp; UX Strategy</option>
+                  <option value="Engineering & Matching">Engineering &amp; Matching</option>
+                </select>
+                <span class="field-error" data-error-for="expertise"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="mYears">Years of Experience <span class="req">*</span></label>
+                <input type="number" id="mYears" name="years_experience" min="0" max="70" placeholder="e.g., 8" required />
+                <span class="field-error" data-error-for="years_experience"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="mLinkedin">LinkedIn Profile <span class="req">*</span></label>
+                <input type="url" id="mLinkedin" name="linkedin" placeholder="https://www.linkedin.com/in/your-profile" required />
+                <span class="field-error" data-error-for="linkedin"></span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="mMessage">Message <span class="req">*</span></label>
+                <textarea
+                  id="mMessage"
+                  name="message"
+                  rows="3"
+                  placeholder="How would you like to connect with or mentor the HumanDB team?"
+                  required
+                ></textarea>
+                <span class="field-error" data-error-for="message"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block" id="mentorSubmitBtn">
+              Become a Mentor
+            </button>
+            <div class="form-feedback" id="mentorFeedback" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: EASY & ATTRACTIVE CONTACT HUB
+    ========================================================== -->
+    <section class="section section--light" id="connect" aria-labelledby="connectHeading">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-eyebrow">Easy Contact Hub</span>
+          <h2 id="connectHeading" class="section-title">Connect With Anyone at HumanDB</h2>
+          <p class="section-subtitle">
+            Pick who you want to reach — whether you're an investor, mentor, hiring company, job seeker, or partner — and send a message in one step.
+          </p>
+        </header>
+
+        <div class="contact-hub-layout">
+          <!-- Left: Attractive People / Team Cards (1-click select) -->
+          <div class="contact-directory">
+            <button
+              type="button"
+              class="directory-card is-selected reveal-item"
+              data-recipient="HumanDB Founder & Core Team"
+              data-category="Founder / Core Team"
+              data-tilt-card
+              data-tilt-max="4"
+            >
+              <div class="directory-card__icon">🚀</div>
+              <div class="directory-card__info">
+                <strong>Founder &amp; Core Team</strong>
+                <span>Product questions, demos, or general startup enquiries</span>
+              </div>
+              <span class="directory-card__action">Selected</span>
+            </button>
+
+            <button
+              type="button"
+              class="directory-card reveal-item"
+              data-delay="50"
+              data-recipient="Investor Relations Desk"
+              data-category="Investor Enquiry"
+              data-tilt-card
+              data-tilt-max="4"
+            >
+              <div class="directory-card__icon">💼</div>
+              <div class="directory-card__info">
+                <strong>Investor Relations</strong>
+                <span>Pitch deck requests, angel &amp; seed conversations</span>
+              </div>
+              <span class="directory-card__action">Select</span>
+            </button>
+
+            <button
+              type="button"
+              class="directory-card reveal-item"
+              data-delay="100"
+              data-recipient="Mentor & Advisory Desk"
+              data-category="Mentor Connection"
+              data-tilt-card
+              data-tilt-max="4"
+            >
+              <div class="directory-card__icon">🧭</div>
+              <div class="directory-card__info">
+                <strong>Mentors &amp; Advisors</strong>
+                <span>Offer guidance or request an advisory introduction</span>
+              </div>
+              <span class="directory-card__action">Select</span>
+            </button>
+
+            <button
+              type="button"
+              class="directory-card reveal-item"
+              data-delay="150"
+              data-recipient="Partnerships & Hiring Organizations"
+              data-category="Business Partner / Company"
+              data-tilt-card
+              data-tilt-max="4"
+            >
+              <div class="directory-card__icon">🏢</div>
+              <div class="directory-card__info">
+                <strong>Companies &amp; Business Partners</strong>
+                <span>Pilot hiring workspaces, integrations, or partnerships</span>
+              </div>
+              <span class="directory-card__action">Select</span>
+            </button>
+
+            <button
+              type="button"
+              class="directory-card reveal-item"
+              data-delay="200"
+              data-recipient="Talent & Job Seeker Support"
+              data-category="Job Seeker / Talent"
+              data-tilt-card
+              data-tilt-max="4"
+            >
+              <div class="directory-card__icon">👤</div>
+              <div class="directory-card__info">
+                <strong>Job Seekers &amp; Talent</strong>
+                <span>Early access questions or career opportunity onboarding</span>
+              </div>
+              <span class="directory-card__action">Select</span>
+            </button>
+          </div>
+
+          <!-- Right: Unified Instant Message Composer -->
+          <div class="form-card reveal-item" data-delay="100">
+            <div class="composer-recipient-bar">
+              <div>
+                <span class="composer-label">Sending message to:</span>
+                <strong id="activeRecipientLabel">HumanDB Founder &amp; Core Team</strong>
+              </div>
+              <span class="badge badge--soft-red" id="activeCategoryBadge">Founder / Core Team</span>
+            </div>
+
+            <form id="directContactForm" novalidate>
+              <input type="hidden" id="dcRecipientInput" name="recipient" value="HumanDB Founder & Core Team" />
+              <input type="hidden" id="dcCategoryInput" name="category" value="Founder / Core Team" />
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="dcName">Your Name <span class="req">*</span></label>
+                  <input type="text" id="dcName" name="full_name" placeholder="Full name" required />
+                  <span class="field-error" data-error-for="full_name"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="dcOrg">Company / Role <span class="req">*</span></label>
+                  <input type="text" id="dcOrg" name="organization" placeholder="Company, fund, or current role" required />
+                  <span class="field-error" data-error-for="organization"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="dcEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="dcEmail" name="email" placeholder="you@domain.com" required />
+                  <span class="field-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="dcMessage">Your Message <span class="req">*</span></label>
+                  <textarea
+                    id="dcMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="Write your message clearly and we will route it to the selected HumanDB contact..."
+                    required
+                  ></textarea>
+                  <span class="field-error" data-error-for="message"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block" id="directContactSubmitBtn">
+                Send Message Now
+              </button>
+              <div class="form-feedback" id="directContactFeedback" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Page-Specific Footer (Does NOT change global 80 Startups footer) -->
+  <footer class="humandb-footer" aria-label="HumanDB page footer">
+    <div class="container humandb-footer__inner">
+      <div>
+        <div class="humandb-footer__title">
+          <span class="subnav-brand__dot" aria-hidden="true"></span>
+          <strong>HumanDB</strong>
+          <span class="badge badge--soft-red">HR Tech • MVP</span>
+        </div>
+        <p>
+          A career and recruitment platform connecting job seekers with companies and helping people discover their next career opportunity.
+        </p>
+      </div>
+
+      <div class="humandb-footer__links">
+        <h4>Jump to Section</h4>
+        <ul>
+          <li><a href="#hero">Overview</a></li>
+          <li><a href="#discover">Showcase Area</a></li>
+          <li><a href="#investment">Investment Opportunities</a></li>
+          <li><a href="#mentors">Connect With Mentors</a></li>
+          <li><a href="#connect">Easy Contact Hub</a></li>
+        </ul>
+      </div>
+
+      <div class="humandb-footer__links">
+        <h4>Prototype Status</h4>
+        <p class="footer-note">
+          Isolated Python Flask preview matching the <strong>80 Startups.</strong> design system. Connect your backend database/email service to persist submitted enquiries.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/humandb-3d.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/humandb.js') }}" defer></script>
+</body>
+</html>
